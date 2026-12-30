@@ -1,0 +1,23 @@
+{
+  "name": "batwa-bills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "devDependencies": {
+    "onnxruntime-web": "1.31.1",
+    "playwright": "1.66.1",
+    "selfsigned": "5.5.0"
+  },
+  "description": "Save utility bill numbers on your device and check them in one click. Unofficial, open source.",
+  "repository": "github:batwa-app/batwa-bills",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "test:browser": "node scripts/build.mjs && node --test \"test/browser/*.test.js\""
+  }
+}

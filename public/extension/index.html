@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chrome extension | Batwa Bills</title>
+  <meta name="description" content="Check electricity bills in one click. The Batwa Bills extension for Chrome reads the amount and due date on your own computer.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="/">Batwa Bills</a>
+    <a href="/privacy/">Privacy</a>
+  </header>
+  <main class="prose">
+    <h1>Check a bill in one click</h1>
+    <p>Save your number once. After that, the extension opens the official page in a background tab, looks up your bill, and shows the amount, due date and units.</p>
+    <p><a class="btn primary" href="https://github.com/batwa-app/batwa-bills/releases/latest/download/batwa-bills-extension.zip">Download for Chrome</a></p>
+    <p class="hint">About 16 MB. It works in Chrome, Edge and Brave on a computer, not on phones.</p>
+
+    <h2>Install it</h2>
+    <p>It is not in the Chrome Web Store, so installing takes a few steps:</p>
+    <ol>
+      <li>Unzip the download into a folder you will keep. Chrome runs the extension from there.</li>
+      <li>Type <strong>chrome://extensions</strong> in the address bar.</li>
+      <li>Turn on <strong>Developer mode</strong>, at the top right.</li>
+      <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+      <li>Click the puzzle icon in Chrome’s toolbar, then <strong>Batwa Bills</strong>.</li>
+    </ol>
+    <p>It will not update itself. To update, download it again, replace the files in the same folder, and click the reload arrow on <strong>chrome://extensions</strong>. Your saved bills stay.</p>
+
+    <h2>What it can check</h2>
+    <p>Bills from IESCO, LESCO, FESCO, GEPCO, MEPCO, PESCO, HAZECO, HESCO, SEPCO, QESCO, TESCO, AJK Electricity and Sundar. For K-Electric, gas, water and PTCL, it copies your number and opens the official page, like this website does.</p>
+
+    <h2>Why it is not just a website</h2>
+    <p>Browsers do not let one website read another, which is a good thing. An extension can, for the sites you allow. This one asks for a single site, <strong>bill.pitc.com.pk</strong>, which those 13 companies share.</p>
+
+    <h2>What to know first</h2>
+    <ul>
+      <li>It reads the code in the image on the official page for you, on your computer.</li>
+      <li>The site’s <a href="https://bill.pitc.com.pk/terms-conditions" target="_blank" rel="noopener">terms</a> allow personal, non-commercial use only. Use it for your own bills.</li>
+      <li>It can stop working when the official site changes. The link to the official page always stays.</li>
+      <li>It cannot tell whether a bill has already been paid.</li>
+    </ul>
+    <p>You can <a href="https://github.com/batwa-app/batwa-bills" target="_blank" rel="noopener">read all of the code on GitHub</a>.</p>
+  </main>
+  <footer class="foot">
+    <p>Unofficial. Not affiliated with or endorsed by any biller. For your own bills, for personal use.</p>
+    <p>Free and open source, made by <a href="https://www.batwa.app" target="_blank" rel="noopener">Batwa</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Batwa Bills",
+  "short_name": "Batwa Bills",
+  "description": "Your utility bill numbers, saved on your device. One tap copies the number and opens the official bill page.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "categories": ["utilities", "finance"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Add a biller", "url": "/#add" }]
+}

@@ -1,0 +1,26 @@
+# Builds the extension from the tagged source, so the download can be traced to public code.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Tag matches the extension's version
+        run: test "v$(node -p "require('./extension/manifest.json').version")" = "$GITHUB_REF_NAME"
+      - run: cd dist && mv extension batwa-bills-extension && zip -r batwa-bills-extension.zip batwa-bills-extension
+      - run: gh release create "$GITHUB_REF_NAME" dist/batwa-bills-extension.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

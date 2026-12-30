@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Batwa Bills: your utility bills, one tap away</title>
+  <meta name="description" content="Save your electricity, gas, water and PTCL numbers on your own device. One tap copies the number and opens the official bill page. Free and open source.">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="#">Batwa Bills</a>
+    <a href="#about">Privacy and backup</a>
+  </header>
+
+  <main id="view" tabindex="-1">
+    <noscript>Batwa Bills needs JavaScript. It runs only on your device, and the code is open source.</noscript>
+  </main>
+
+  <footer class="foot">
+    <button id="install" class="btn" type="button" hidden>Install as an app</button>
+    <p><a href="/extension/">Chrome extension</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/batwa-app/batwa-bills" target="_blank" rel="noopener">Source code</a></p>
+    <p>Unofficial. Not affiliated with or endorsed by any biller. For your own bills, for personal use.</p>
+    <p>Free and open source, made by <a href="https://www.batwa.app" target="_blank" rel="noopener">Batwa</a>.</p>
+  </footer>
+</body>
+</html>

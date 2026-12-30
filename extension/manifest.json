@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Batwa Bills",
+  "version": "0.1.0",
+  "description": "Save your utility bill numbers on this device and check a bill in one click. Unofficial and open source.",
+  "homepage_url": "https://github.com/batwa-app/batwa-bills",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_title": "Batwa Bills" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://bill.pitc.com.pk/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'"
+  }
+}
