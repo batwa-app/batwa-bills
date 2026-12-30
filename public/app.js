@@ -218,6 +218,7 @@ export function start({ store, checker, welcome = () => [], onSaved = () => {} }
         panel.replaceChildren(
           error.code === 'cancelled' ? '' : h('p', { class: 'error' }, known ? error.message : 'Something went wrong while checking. You can still use the official page below.'),
           h('div', { class: 'row' },
+            error.code === 'extension' && h('a', { class: 'btn primary', href: '/extension/' }, 'Install the extension'),
             error.url && outside(error.url, { class: 'btn' }, 'Open what it showed'),
             button(error.code === 'cancelled' ? 'Check bill' : 'Try again')));
       } finally {
@@ -283,7 +284,7 @@ export function start({ store, checker, welcome = () => [], onSaved = () => {} }
       h('h1', {}, 'Privacy and backup'),
       h('p', {}, 'Your numbers are saved only on this device. There is no account, no tracking, and we have no server that receives them.'),
       checker
-        ? h('p', {}, 'When you check a bill, this extension opens the biller’s official page in a background tab, sends your number to that page as its own form would, reads the code in the image on this device, and closes the tab. The last amount and due date are kept here so the list can show them.')
+        ? h('p', {}, 'When you check a bill, the Chrome extension opens the biller’s official page in a background tab, sends your number to that page as its own form would, reads the code in the image on this device, and closes the tab. The last amount and due date are kept here so the list can show them.')
         : h('p', {}, 'When you open a bill, the number is copied and the biller’s official page opens. What you do there is between you and the biller.'),
       h('h2', {}, 'Backup'),
       h('p', {}, 'Removing the app or clearing its data deletes your saved numbers. A backup file also moves them between the website and the Chrome extension. It contains your numbers, so keep it private.'),

@@ -1,15 +1,23 @@
 {
   "manifest_version": 3,
   "name": "Batwa Bills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Save your utility bill numbers on this device and check a bill in one click. Unofficial and open source.",
   "homepage_url": "https://github.com/batwa-app/batwa-bills",
   "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuX6MELeGXD5c4416Vexm03ggMRC55oL96RDM3XtioN6+dmsD1NPuos2TUUZEipi6SerBT8nPWj5LSjmrxxeP/ugKG9lowQazuWFkknarRp+MY42XE6r76rLOz3gMs+6fVSpBEaq6vIq0EGBYJg0xxy/59yhzv8Y7/nLXwKL6VbmQTAFS/0VkGo2Jth5lKv8999aHeYSapyBnrYhRYIy3qQUrpSsMoQ4HJegUZ3btu/oBsSlU+HmKlk9c7i0lEjVRBHd/osF78o4cpyIz+eQ84A6WExppqBNWpA31E90TsTofsL+kHACChqQ436G9Jt87c23oTja1EWtb02rUbAHv8wIDAQAB",
   "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "action": { "default_title": "Batwa Bills" },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["storage", "scripting"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "scripting", "offscreen"],
   "host_permissions": ["https://bill.pitc.com.pk/*"],
+  "externally_connectable": {
+    "matches": [
+      "https://batwa-bills.vercel.app/*",
+      "http://localhost/*",
+      "http://127.0.0.1/*"
+    ]
+  },
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'"
   }

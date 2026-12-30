@@ -1,4 +1,4 @@
-// Runs the website in a phone-sized Chromium.
+// Runs the website in a phone-sized Chromium, without the extension.
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, devices } from 'playwright';
@@ -28,21 +28,24 @@ after(async () => {
   server?.close();
 });
 
-test('saves a biller, keeps it, and opens the official page with the number copied', async () => {
+test('saves a biller, asks for the extension, and keeps the official page one click away', async () => {
   await page.goto(base);
   await page.getByLabel('Search billers').fill('rawalpindi');
   await page.getByRole('link', { name: 'IESCO' }).click();
   await page.getByLabel('Reference number or Customer ID').fill('123');
-  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save and check bill' }).click();
   await page.getByText('That doesn’t look right').waitFor();
   await page.getByLabel('Reference number or Customer ID').fill(`${NUMBER} U`);
-  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save and check bill' }).click();
   await page.getByRole('heading', { name: 'IESCO' }).waitFor();
+  await page.getByText('install the free Chrome extension').waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Install the extension' }).getAttribute('href'), '/extension/');
 
   await page.goto('about:blank');
   await page.goto(base);
+  await page.getByRole('link', { name: 'Details' }).click();
   const opened = context.waitForEvent('page');
-  await page.getByRole('link', { name: /IESCO.*Copy and open/ }).click();
+  await page.getByRole('link', { name: 'Copy number and open official page' }).click();
   const portal = await opened;
   assert.equal(portal.url(), 'https://bill.pitc.com.pk/iescobill');
   await portal.close();

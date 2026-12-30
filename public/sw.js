@@ -1,9 +1,10 @@
 // Keeps a copy of the site on the device so it opens offline. It never sees or stores bill numbers.
 // `npm run build` fills in the list and the version, so a changed file always means a new version.
-const VERSION = '0cbf6e4f3229';
+const VERSION = '2c4de60984b3';
 const FILES = [
   '/app.js',
   '/billers.js',
+  '/extension-bridge.js',
   '/extension/',
   '/fonts/SourceSerif4-latin.woff2',
   '/icons/apple-touch-icon.png',

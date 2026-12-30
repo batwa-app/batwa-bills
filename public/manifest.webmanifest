@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Batwa Bills",
   "short_name": "Batwa Bills",
-  "description": "Your utility bill numbers, saved on your device. One tap copies the number and opens the official bill page.",
+  "description": "Your utility bill numbers, saved on your device. With the Chrome extension, check a bill and see the amount and due date right here.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

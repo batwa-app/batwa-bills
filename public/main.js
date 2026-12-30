@@ -1,17 +1,20 @@
-// Starts the website version: saved in localStorage, opens official pages, never fetches a bill.
+// Starts the website version: saved in localStorage. With the Chrome extension installed, it fetches
+// the bill and shows it here; otherwise it copies the number and opens the official page.
 import { start } from './app.js';
+import { checker } from './extension-bridge.js';
 import { KEY, Store } from './store.js';
 import { h } from './ui.js';
 
 const welcome = () => [
   h('section', { class: 'welcome' },
     h('h1', {}, 'Stop retyping your bill numbers'),
-    h('p', {}, 'Save each electricity, gas, water or PTCL number once, on this device. After that, one tap copies it and opens the official bill page.'),
-    h('p', {}, 'On a computer, the free ', h('a', { href: '/extension/' }, 'Chrome extension'), ' goes further: it checks electricity bills for you and shows the amount and due date.')),
+    h('p', {}, 'Save each electricity, gas, water or PTCL number once, on this device. After that, one click checks it.'),
+    h('p', {}, 'With the free ', h('a', { href: '/extension/' }, 'Chrome extension'), ', the bill is fetched and shown right here. Without it, your number is copied and the official page opens.')),
 ];
 
 const app = start({
   store: new Store(localStorage),
+  checker,
   welcome,
   onSaved: () => navigator.storage?.persist?.(), // Asks the browser not to clear the list when space is low.
 });
